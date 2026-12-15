@@ -12,7 +12,7 @@ if cmd == "balance":
 elif cmd == "deploy":
     gpu = sys.argv[2]; cloud = sys.argv[3] if len(sys.argv) > 3 else "COMMUNITY"
     inp = {"cloudType": cloud, "gpuCount": 1, "gpuTypeId": gpu, "name": "qwen4-webui-test",
-           "imageName": "ghcr.io/prilojject/runpod-qwen4-webui:latest", "containerDiskInGb": 30,
+           "imageName": os.environ.get("IMAGE", "ghcr.io/prilojject/runpod-qwen4-webui:latest"), "containerDiskInGb": 30,
            "volumeInGb": 60, "volumeMountPath": "/workspace", "ports": "8080/http,8000/http,22/tcp",
            "minVcpuCount": 2, "minMemoryInGb": 15,
            "env": [{"key": "CTX_SIZE", "value": "65536"}]}
