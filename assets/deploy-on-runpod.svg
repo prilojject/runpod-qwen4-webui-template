@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="32" role="img" aria-label="Deploy on RunPod">
+  <title>Deploy on RunPod</title>
+  <rect width="196" height="32" rx="6" fill="#5D29F0"/>
+  <polygon points="20,7 30,13 30,24 20,30 10,24 10,13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="10,13 20,19 30,13" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="20" y1="19" x2="20" y2="30" stroke="#ffffff" stroke-width="2"/>
+  <text x="42" y="21" font-family="Verdana,DejaVu Sans,sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Deploy on RunPod</text>
+</svg>

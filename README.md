@@ -1,6 +1,24 @@
 # Qwen4-35B-A3B Uncensored — llama.cpp + Open WebUI (RunPod Pod template)
 
+<p align="center">
+  <a href="https://console.runpod.io/deploy?template=q8na8ssisb"><img src="assets/deploy-on-runpod.svg" alt="Deploy on RunPod" height="40"></a>
+</p>
+
+**[▶ Deploy on RunPod](https://console.runpod.io/deploy?template=q8na8ssisb)** · template `q8na8ssisb` · public Pod template
+
 Zero-config private chat: deploy the template, wait for the model to download, open the chat. Nothing to configure.
+
+## What you get
+
+- **A private chat in the browser.** Open WebUI is pre-wired to Qwen4-35B-A3B Uncensored; sign up (the first account becomes admin) and start chatting.
+- **An OpenAI-compatible API** on port 8000 for scripts, SillyTavern, n8n, Continue, etc.
+- **64k context per chat, 2 parallel chats**, all layers on the GPU.
+- **Measured on 1x A40 48 GB (2026-12-15):** ~93–95 tok/s generation; an 18.7k-token prompt is read at ~2,600 tok/s and the hidden "needle" was found. On our test host the 38.6 GB model downloaded in 32 s and llama-server was ready ~1.5 min after boot (slower hosts take longer, see below).
+- Needs one **48 GB GPU** (RTX A6000, A40, L40S, RTX 6000 Ada) or bigger.
+
+![Real test outputs of the template on an A40](assets/demo.png)
+
+*Terminal rendering of the real responses saved in [`tests/`](tests) (run 2, A40, 2026-12-15).*
 
 - **Model:** [AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) (revision `v6`, `AD-Q4_K_M`, 38.6 GB, + Repair LoRA as recommended by the authors). Apache-2.0.
 - **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` (CUDA, all layers on GPU, flash attention, 64k context per chat slot, 2 slots).
@@ -11,7 +29,7 @@ Zero-config private chat: deploy the template, wait for the model to download, o
 
 **Deploy:** https://console.runpod.io/deploy?template=q8na8ssisb
 
-Tested 15.12.2026 on 1x A40 48 GB: ~95 tokens/s generation, ~2,600 tokens/s prompt processing (18.7k-token prompt), first boot (38.6 GB download + load) about 2 minutes.
+Tested 15.12.2026 on 1x A40 48 GB: ~93–95 tokens/s generation, ~2,600 tokens/s prompt processing (18.7k-token prompt), first boot (38.6 GB download + load) about 2 minutes.
 
 1. Deploy the template (link in the RunPod template page) on a **48 GB GPU** (RTX A6000, A40, L40S, RTX 6000 Ada) or bigger.
 2. Open **Connect → HTTP 8080**. The chat UI loads immediately; the model appears in the model list after the first-boot download (~39 GB, usually 5–15 min) and load (~1 min). Restarts reuse the files in `/workspace`.
@@ -23,6 +41,19 @@ OpenAI-compatible API (for scripts, SillyTavern, n8n, etc.): **HTTP 8000**, `htt
 curl https://<POD_ID>-8000.proxy.runpod.net/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"qwen4-35b-a3b-uncensored","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+Same call from Python (OpenAI SDK):
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="https://<POD_ID>-8000.proxy.runpod.net/v1", api_key="none")  # or LLAMA_API_KEY
+for chunk in client.chat.completions.create(
+    model="qwen4-35b-a3b-uncensored",
+    messages=[{"role": "user", "content": "Write a 200-word story about a lighthouse keeper."}],
+    stream=True,
+):
+    print(chunk.choices[0].delta.content or "", end="")
 ```
 
 Progress and logs: `/workspace/logs/status.txt`, `download.log`, `llama-server.log`, `open-webui.log` (web terminal or SSH).
