@@ -1,0 +1,43 @@
+{
+  "name": "Qwen4-35B-A3B Uncensored Chat (llama.cpp + Open WebUI)",
+  "imageName": "ghcr.io/prilojject/runpod-qwen4-webui:latest",
+  "isPublic": true,
+  "isServerless": false,
+  "containerDiskInGb": 30,
+  "volumeInGb": 60,
+  "volumeMountPath": "/workspace",
+  "ports": "8080/http,8000/http,22/tcp",
+  "dockerArgs": "",
+  "env": [
+    {
+      "key": "MODEL_REPO",
+      "value": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+    },
+    {
+      "key": "MODEL_REVISION",
+      "value": "v6"
+    },
+    {
+      "key": "MODEL_INCLUDE",
+      "value": "*-AD-Q4_K_M-*.gguf"
+    },
+    {
+      "key": "LORA_FILE",
+      "value": "Qwen4-35B-A3B-Uncensored-Repair-LoRA.gguf"
+    },
+    {
+      "key": "CTX_SIZE",
+      "value": "65536"
+    },
+    {
+      "key": "PARALLEL",
+      "value": "2"
+    },
+    {
+      "key": "LLAMA_API_KEY",
+      "value": ""
+    }
+  ],
+  "readme": "# Qwen4-35B-A3B Uncensored — llama.cpp + Open WebUI (RunPod Pod template)\n\nZero-config private chat: deploy the template, wait for the model to download, open the chat. Nothing to configure.\n\n- **Model:** [AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) (revision `v6`, `AD-Q4_K_M`, 38.6 GB, + Repair LoRA as recommended by the authors). Apache-2.0.\n- **Inference:** [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` (CUDA, all layers on GPU, flash attention, 64k context per chat slot, 2 slots).\n- **UI:** [Open WebUI](https://github.com/open-webui/open-webui) 0.14, pre-wired to the local model.\n- **Image:** `ghcr.io/prilojject/runpod-qwen4-webui:latest` (built by GitHub Actions from this repo).\n\n## Quick start on RunPod\n\n1. Deploy on a **48 GB GPU** (RTX A6000, A40, L40S, RTX 6000 Ada) or bigger.\n2. Open **Connect → HTTP 8080**. The chat UI loads immediately; the model appears in the model list after the first-boot download (~39 GB, usually 5–15 min) and load (~1 min). Restarts reuse the files in `/workspace`.\n3. The first account you create becomes the **admin**. Sign up right away — later sign-ups need admin approval.\n\nOpenAI-compatible API (for scripts, SillyTavern, n8n, etc.): **HTTP 8000**, `https://<POD_ID>-8000.proxy.runpod.net/v1`, model name `qwen4-35b-a3b-uncensored`. Set `LLAMA_API_KEY` to protect it.\n\n```bash\ncurl https://<POD_ID>-8000.proxy.runpod.net/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"qwen4-35b-a3b-uncensored\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello!\"}]}'\n```\n\nProgress and logs: `/workspace/logs/status.txt`, `download.log`, `llama-server.log`, `open-webui.log` (web terminal or SSH).\n\n## Environment variables\n\n| Variable | Default | Meaning |\n|---|---|---|\n| `MODEL_REPO` | `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | Any Hugging Face GGUF repo |\n| `MODEL_REVISION` | `v6` | Branch / tag / commit |\n| `MODEL_INCLUDE` | `*-AD-Q4_K_M-*.gguf` | Glob of the GGUF file(s); e.g. `*-AD-Q5_K_M-*.gguf` (80 GB GPU), `*-AD-IQ4_XS-*.gguf` |\n| `LORA_FILE` | `Qwen4-35B-A3B-Uncensored-Repair-LoRA.gguf` | Set empty to disable |\n| `MMPROJ_FILE` | empty | e.g. `mmproj-Qwen4-35B-A3B-F16.gguf` for image input (experimental) |\n| `CTX_SIZE` | `65536` | Context per chat slot |\n| `PARALLEL` | `2` | Concurrent requests (slots) |\n| `LLAMA_API_KEY` | empty | Bearer key for port 8000 (Open WebUI is wired automatically) |\n| `SAMPLING_ARGS` | `--temp 0.7 --top-k 20 --top-p 0.9 --min-p 0` | Default sampling |\n| `LLAMA_EXTRA_ARGS` | empty | Extra `llama-server` flags |\n| `HF_TOKEN` | empty | Only needed for gated/private repos |\n| `WEBUI_AUTH` | Open WebUI default (on) | `False` = single-user mode without login (only for private use!) |\n\nTo use another model, e.g. the official Qwen4: `MODEL_REPO=unsloth/Qwen4-35B-A3B-GGUF`, `MODEL_REVISION=main`, `MODEL_INCLUDE=*Q4_K_M*.gguf`, `LORA_FILE=` (empty).\n\n## Notes\n\n- Uncensored model: you are responsible for how you use it and for complying with laws and the RunPod terms of service.\n- Storage: put `/workspace` on the pod volume (template default 60 GB) so the model is downloaded only once.\n- Build: `.github/workflows/build.yml` builds the image on GitHub Actions (no GPU needed).\n\nLicense: MIT (this repo). Model and software keep their own licenses.\n\n\nTested 15.12.2026 on 1× A40 48 GB: ~95 tokens/s generation, ~2,600 tokens/s prompt processing (18.7k-token prompt), first boot (download 38.6 GB + load) about 2 min.\n\nSource and issues: https://github.com/prilojject/runpod-qwen4-webui-template",
+  "category": "NVIDIA"
+}

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "saveTemplate": {
+      "id": "q8na8ssisb",
+      "name": "Qwen4-35B-A3B Uncensored Chat (llama.cpp + Open WebUI)",
+      "isPublic": true,
+      "imageName": "ghcr.io/prilojject/runpod-qwen4-webui:latest"
+    }
+  }
+}

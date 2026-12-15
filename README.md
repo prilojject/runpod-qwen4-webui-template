@@ -9,6 +9,10 @@ Zero-config private chat: deploy the template, wait for the model to download, o
 
 ## Quick start on RunPod
 
+**Deploy:** https://console.runpod.io/deploy?template=q8na8ssisb
+
+Tested 15.12.2026 on 1x A40 48 GB: ~95 tokens/s generation, ~2,600 tokens/s prompt processing (18.7k-token prompt), first boot (38.6 GB download + load) about 2 minutes.
+
 1. Deploy the template (link in the RunPod template page) on a **48 GB GPU** (RTX A6000, A40, L40S, RTX 6000 Ada) or bigger.
 2. Open **Connect → HTTP 8080**. The chat UI loads immediately; the model appears in the model list after the first-boot download (~39 GB, usually 5–15 min) and load (~1 min). Restarts reuse the files in `/workspace`.
 3. The first account you create becomes the **admin**. Sign up right away — later sign-ups need admin approval.

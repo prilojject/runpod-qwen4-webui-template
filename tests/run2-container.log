@@ -1,0 +1,6 @@
+2026-12-15T12:56:26.390939711Z NVIDIA A40, 46068 MiB, 595.112.07
+2026-12-15T12:56:26.418465856Z 2026-12-15 12:56:26 UTC open-webui starting on :8080
+2026-12-15T12:56:26.428305922Z 2026-12-15 12:56:26 UTC downloading AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF@v6 (*-AD-Q4_K_M-*.gguf Qwen4-35B-A3B-Uncensored-Repair-LoRA.gguf) -> /workspace/models/AtomicChat__Qwen4-35B-A3B-Uncensored-GGUF/v6
+2026-12-15T12:56:58.750358222Z 2026-12-15 12:56:58 UTC download step done in 32s, 36G on disk
+2026-12-15T12:56:58.773411464Z 2026-12-15 12:56:58 UTC model file: /workspace/models/AtomicChat__Qwen4-35B-A3B-Uncensored-GGUF/v6/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf (36G on disk)
+2026-12-15T12:56:58.781584679Z 2026-12-15 12:56:58 UTC starting llama-server on :8000 ctx/slot=65536 slots=2
