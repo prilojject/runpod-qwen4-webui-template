@@ -1,0 +1,8 @@
+2026-12-15T12:34:47.186539201Z [WARN  tini (57)] Tini is not running as PID 1 and isn't registered as a child subreaper.
+2026-12-15T12:34:47.186692031Z Zombie processes will not be re-parented to Tini, so zombie reaping won't work.
+2026-12-15T12:34:47.186703881Z To fix the problem, use the -s option or set the environment variable TINI_SUBREAPER to register Tini as a child subreaper, or run Tini as PID 1.
+2026-12-15T12:34:47.217830420Z NVIDIA RTX A6000, 49140 MiB, 595.112.07
+2026-12-15T12:34:47.231121468Z 2026-12-15 12:34:47 UTC open-webui starting on :8080
+2026-12-15T12:34:47.236438601Z 2026-12-15 12:34:47 UTC downloading AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF@v6 include=*-AD-Q4_K_M-*.gguf Qwen4-35B-A3B-Uncensored-Repair-LoRA.gguf -> /workspace/models/AtomicChat__Qwen4-35B-A3B-Uncensored-GGUF/v6
+2026-12-15T12:34:49.237298092Z 2026-12-15 12:34:49 UTC download step done in 2s
+2026-12-15T12:34:49.252095715Z 2026-12-15 12:34:49 UTC ERROR: no GGUF matching *-AD-Q4_K_M-*.gguf in /workspace/models/AtomicChat__Qwen4-35B-A3B-Uncensored-GGUF/v6

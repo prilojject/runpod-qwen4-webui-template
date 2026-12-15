@@ -25,5 +25,5 @@ COPY start.sh /start.sh
 RUN chmod +x /start.sh
 
 EXPOSE 8080 8000 22
-ENTRYPOINT ["/usr/bin/tini", "-g", "--"]
+ENTRYPOINT ["/usr/bin/tini", "-s", "-g", "--"]
 CMD ["/start.sh"]

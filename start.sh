@@ -48,13 +48,17 @@ status "open-webui starting on :$WEBUI_PORT"
 # --- download model (resumable, skipped when already present) ---
 export HF_XET_HIGH_PERFORMANCE=1
 dl() {
-  local t0=$(date +%s)
-  status "downloading $MODEL_REPO@$MODEL_REVISION include=$* -> $MODEL_DIR"
+  local t0=$(date +%s) args=()
+  for pat in "$@"; do args+=(--include "$pat"); done
+  status "downloading $MODEL_REPO@$MODEL_REVISION ($*) -> $MODEL_DIR"
+  ( while sleep 60; do status "download progress: $(du -sh "$MODEL_DIR" 2>/dev/null | cut -f1) on disk"; done ) & local mon=$!
   for i in 1 2 3 4 5; do
-    hf download "$MODEL_REPO" --revision "$MODEL_REVISION" --local-dir "$MODEL_DIR" --include "$@" >> "$LOG_DIR/download.log" 2>&1 && break
-    status "download attempt $i failed, retrying in 15s"; sleep 15
+    if hf download "$MODEL_REPO" --revision "$MODEL_REVISION" --local-dir "$MODEL_DIR" "${args[@]}" >> "$LOG_DIR/download.log" 2>&1 \
+       && [ -n "$(find "$MODEL_DIR" -name "$MODEL_INCLUDE" -print -quit)" ]; then break; fi
+    status "download attempt $i failed (tail: $(tail -c 300 "$LOG_DIR/download.log" | tr '\n' ' ')), retrying in 15s"; sleep 15
   done
-  status "download step done in $(( $(date +%s) - t0 ))s"
+  kill $mon 2>/dev/null
+  status "download step done in $(( $(date +%s) - t0 ))s, $(du -sh "$MODEL_DIR" | cut -f1) on disk"
 }
 inc=("$MODEL_INCLUDE")
 [ -n "$LORA_FILE" ] && inc+=("$LORA_FILE")
